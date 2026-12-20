@@ -1,0 +1,212 @@
+
+/* =========================
+   MODAL COMPONENT
+========================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 26px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
+  animation: modalAppear 0.2s ease-out;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 19px;
+}
+
+.modal-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #eef0ff;
+  color: #4f46e5;
+}
+
+.modal-icon-danger {
+  background: #feecec;
+  color: #dc2626;
+}
+
+.modal-close,
+.toast-close {
+  border: 0;
+  background: transparent;
+  color: #8993a4;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border-radius: 7px;
+}
+
+.modal-close:hover,
+.toast-close:hover {
+  background: #f1f3f7;
+}
+
+.modal-card h2 {
+  margin: 0 0 8px;
+  color: #172033;
+  font-size: 19px;
+}
+
+.modal-message {
+  color: #778196;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.modal-content {
+  margin: 15px 0 20px;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce2ec;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.modal-content input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modal-actions button {
+  padding: 11px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.modal-cancel {
+  background: #ffffff;
+  border: 1px solid #dce2ec;
+  color: #475467;
+}
+
+.modal-confirm {
+  background: #4f46e5;
+  border: 1px solid #4f46e5;
+  color: #ffffff;
+}
+
+.modal-danger {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+/* =========================
+   TOAST COMPONENT
+========================= */
+
+.toast-notification {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1100;
+  width: min(380px, calc(100% - 32px));
+  min-height: 58px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 11px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+  animation: toastAppear 0.25s ease-out;
+}
+
+@keyframes toastAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-icon {
+  display: grid;
+  place-items: center;
+}
+
+.toast-message {
+  flex: 1;
+  color: #344054;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.toast-success .toast-icon {
+  color: #16a34a;
+}
+
+.toast-error .toast-icon {
+  color: #dc2626;
+}
+
+.toast-info .toast-icon {
+  color: #4f46e5;
+}
+
+.toast-close {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .modal-card {
+    padding: 21px;
+  }
+
+  .toast-notification {
+    top: 12px;
+    right: 12px;
+  }
+}
